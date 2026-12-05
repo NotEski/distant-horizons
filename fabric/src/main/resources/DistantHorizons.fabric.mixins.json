@@ -20,6 +20,7 @@
     "client.MixinGameRenderer",
     "client.MixinImmersivePortalsRenderStates",
     "client.MixinIrisFrameBuffer",
+    "client.MixinGrafunIrisDualShadowFrustums",
     "client.MixinLevelRenderer",
     "client.MixinChunkSectionsToRender",
     "client.MixinLightTexture",

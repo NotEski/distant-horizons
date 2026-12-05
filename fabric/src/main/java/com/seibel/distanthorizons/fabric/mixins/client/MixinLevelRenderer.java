@@ -82,6 +82,9 @@ import com.seibel.distanthorizons.common.wrappers.minecraft.MinecraftRenderWrapp
 import com.seibel.distanthorizons.common.wrappers.McObjectConverter;
 import com.seibel.distanthorizons.common.wrappers.world.ClientLevelWrapper;
 import com.seibel.distanthorizons.core.api.internal.ClientApi;
+#if MC_VER == MC_1_21_4
+import com.seibel.distanthorizons.core.api.internal.DhShadowFabricFix;
+#endif
 import com.seibel.distanthorizons.coreapi.ModInfo;
 import com.seibel.distanthorizons.core.logging.DhLoggerBuilder;
 
@@ -187,6 +190,9 @@ public class MixinLevelRenderer
 		{
 		    ClientApi.INSTANCE.renderDeferredLodsForShaders();
 	    }
+		#if MC_VER == MC_1_21_4
+		DhShadowFabricFix.renderIfShadowSolidLayer(renderType.equals(RenderType.solid()));
+		#endif
 		#elif MC_VER < MC_1_21_9
 	    // rendering handled via Fabric Api render event
 		#else
